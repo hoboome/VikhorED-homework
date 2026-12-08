@@ -1,0 +1,25 @@
+start: (declaration | value)*
+declaration: _VAR NAME ":=" value
+
+?value: INTEGER -> integer
+      | ESCAPED_STRING -> string
+      | array
+      | expression
+
+array: "<<" [value ("," value)*] ">>"
+
+expression: "^(" OP operand operand ")" -> binary
+          | "^(" "pow" operand operand ")" -> power
+          | "^(" "print" operand ")" -> display
+          | "^(" NAME ")" -> reference
+
+?operand: value | NAME -> reference
+
+_VAR: /var(?!\w)/
+NAME: /[a-z]+(?!\w)/
+INTEGER: /[+-]?\d+(?!\w)/
+OP: "+" | "-" | "*"
+
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
