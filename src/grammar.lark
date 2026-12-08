@@ -13,7 +13,7 @@ expression: "^(" OP operand operand ")" -> binary
 
 ?operand: value | NAME -> reference
 
-_VAR: /var(?!\w)/
+_VAR.1: /var(?!\w)/
 NAME: /[a-z]+(?!\w)/
 INTEGER: /[+-]?\d+(?!\w)/
 OP: "+" | "-" | "*"
