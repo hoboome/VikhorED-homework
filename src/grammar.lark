@@ -9,9 +9,7 @@ declaration: _VAR NAME ":=" value
 array: "<<" [value ("," value)*] ">>"
 
 expression: "^(" OP operand operand ")" -> binary
-          | "^(" "pow" operand operand ")" -> power
-          | "^(" "print" operand ")" -> display
-          | "^(" NAME ")" -> reference
+          | "^(" NAME operand* ")" -> named_expression
 
 ?operand: value | NAME -> reference
 
